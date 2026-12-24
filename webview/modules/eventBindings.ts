@@ -103,6 +103,8 @@ function bindSearchEvents(): void {
         clearSearch();
     });
     els.searchInput.addEventListener('keydown', function (e) {
+        // Ignore IME composition events: Enter confirming pinyin must not trigger a search.
+        if (e.isComposing || e.keyCode === 229) { return; }
         if (e.key === 'Enter') {
             e.preventDefault();
             flushSearch();
@@ -169,6 +171,9 @@ function bindInputEvents(): void {
         acceptSuggest();
     });
     els.input.addEventListener('keydown', function (e) {
+        // Ignore IME composition events: pressing Enter to confirm Chinese pinyin
+        // must not send the message.
+        if (e.isComposing || e.keyCode === 229) { return; }
         // Alt+Up/Down is handled at the document level for question jumping, not input history
         if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { return; }
         // Let the suggest menu handle arrows / Enter / Tab / Esc first
