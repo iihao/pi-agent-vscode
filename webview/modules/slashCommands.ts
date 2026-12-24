@@ -69,6 +69,9 @@ export function renderSuggest(): void {
     });
     suggest.innerHTML = html;
     suggest.classList.remove('hidden');
+    // Keep the highlighted item visible when navigating with the keyboard
+    const active = suggest.querySelector('.suggest-item.active');
+    if (active) { active.scrollIntoView({ block: 'nearest' }); }
 }
 
 export function closeSuggest(): void {

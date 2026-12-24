@@ -2,7 +2,7 @@
   "name": "pi-agent-assistant",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "publisher": "iihao",
   "license": "MIT",
   "author": {
@@ -157,7 +157,10 @@
       {
         "command": "pi-agent.openInEditorToSide",
         "title": "%cmd.openInEditorToSide%",
-        "icon": "$(split-horizontal)"
+        "icon": {
+          "light": "assets/icon-menu-light.svg",
+          "dark": "assets/icon-menu-dark.svg"
+        }
       },
       {
         "command": "pi-agent.openInSecondarySideBar",
@@ -249,7 +252,8 @@
       ],
       "editor/title": [
         {
-          "command": "pi-agent.openInEditor",
+          "command": "pi-agent.openInEditorToSide",
+          "when": "activeWebviewPanelId != pi-agent.chatEditor",
           "group": "navigation@99"
         },
         {

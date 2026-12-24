@@ -309,8 +309,8 @@ export class ChatPanel {
         });
         context.subscriptions.push(
             // Sidebar (left) and secondary side bar (right) are independent: own session each, run in parallel
-            vscode.window.registerWebviewViewProvider(ChatPanel.viewType, makeProvider(ChatPanel.viewType)),
-            vscode.window.registerWebviewViewProvider(ChatPanel.secondaryViewType, makeProvider(ChatPanel.secondaryViewType))
+            vscode.window.registerWebviewViewProvider(ChatPanel.viewType, makeProvider(ChatPanel.viewType), { webviewOptions: { retainContextWhenHidden: true } }),
+            vscode.window.registerWebviewViewProvider(ChatPanel.secondaryViewType, makeProvider(ChatPanel.secondaryViewType), { webviewOptions: { retainContextWhenHidden: true } })
         );
     }
 
